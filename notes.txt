@@ -1,0 +1,48 @@
+How this maps to what you described
+If your data ends up national weekly
+
+Use simulated_output/national_weekly.csv.
+
+Target: trx (or revenue)
+
+Channels: dtc_tv_spend, dtc_digital_spend, and the aggregated rep metrics (rep_calls, rep_details, samples)
+
+Controls: incidence_index, coverage_pct, avg_copay, competitor_trx, plus your engineered trend, year, month
+
+If your data ends up DMA weekly (regional)
+
+Use simulated_output/dma_weekly.csv as a panel dataset: keys are (DATE, dma).
+
+This is very MMM-friendly, and you can later practice:
+
+pooled models
+
+hierarchical priors by DMA
+
+held-out DMAs for validation
+
+If you truly have physician-level weekly
+
+Use simulated_output/physician_weekly.csv and merge in DMA-level DTC/access by (DATE, dma).
+
+That’s realistic: physician-week outcomes can be modeled as a function of:
+
+physician-level promo
+
+market-level media + access + incidence
+
+Quick MMM setup suggestion (to match your PyMC-Marketing notebook)
+
+If you want something close to your notebook structure, start with national weekly:
+
+date_column="date"
+
+target_column="trx" (or revenue)
+
+channel columns:
+
+["dtc_tv_spend", "dtc_digital_spend", "rep_calls", "rep_details", "samples"]
+
+control columns:
+
+["incidence_index", "coverage_pct", "avg_copay", "competitor_trx", "trend", "year", "month"]
